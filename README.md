@@ -54,9 +54,10 @@ Every claim of the project, with its standing: ✅ checked, computed, reproduced
 ## What is happening now
 
 - No iteration has been closed yet.
-- Recommended next: [Q-0002](questions/Q-0002.md) Can a lattice walk in which each outcome is set by the particle's own clock phase reproduce the correlations of an entangled pair, and if not, which escape does it need?
+- Under way: [I-0001](iterations/I-0001.md) CHSH value of a phase model: local rules, the quantum value and the minimal escape · planned · on the branch `version/0.1`
+- Recommended next: [Q-0005](questions/Q-0005.md) Is the phase of a particle's internal clock observable at all?
   - Needs: data
-  - To be worked on the branch `version/0.1`
+  - To be worked on the branch `version/0.2`
 
 ## What has been overturned
 

@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 7: 2 assumed, 3 reported, 2 open |
 | Questions | 10 open or proposed, of 10 |
 | Decisions | 2 in force, 0 superseded |
-| Iterations | 0: none |
+| Iterations | 1: 1 planned |
 | Sources | 15: 1 abstract, 2 extract, 4 secondary, 8 not read |
 | Open tasks | 8, of which 4 wait for a decision or for someone outside |
 | Changes, by the way each cut | 0 against, 0 for, 2 neutral |
@@ -47,7 +47,7 @@ Nothing yet.
 
 ## Iterations under way
 
-None.
+- [I-0001](../iterations/I-0001.md) · planned · CHSH value of a phase model: local rules, the quantum value and the minimal escape · on Q-0002
 
 ## What waits for a decision or for someone outside
 
