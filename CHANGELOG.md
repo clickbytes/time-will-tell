@@ -18,3 +18,4 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 - [neutral] 't Hooft 2016, Sections 5.7.2 and 5.7.3 read: they restate that the settings are correlated with the hidden variables, with no measurable prediction.
 - [neutral] One file, `unreachable_sources/README.md`, records every source that could not be fetched, with what was tried and how to supply it; AGENTS.md makes it a rule.
 - [neutral] Plan B-v2 replaces the memory-level values of v1 (coherence time about 10^6 periods, line width 2.5/tau_c, the sidereal day) with values read from Centers et al. and Derevianko (extract level) and an independent check; v1 is kept with its hash.
+- [against] First table for Q-0009, from documentation only: the NIST beacon pulse is a cryptographic combination of at least two generators, which hides a small bias, so it is not an eligible raw source for C-0007; two other candidates are undetermined. No eligible source is known yet.
