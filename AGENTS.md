@@ -137,3 +137,7 @@ Any piece of work here may be coordinated and split into parts small enough that
    - writing version numbers on research branches.
 8. **Record the split.** A split that outlives the session is a task (or a plan file) naming the packets, their owners and their reviews, so that another session can resume it.
 9. **The author's part stays the author's.** A change of formulation, a release, or anything listed as the author's is decided by the author, or explicitly delegated, and the delegation is recorded.
+
+## Sources that cannot be fetched
+
+When a source cannot be downloaded or read (403, a bot protection, a paywall, a failed connection), write a file about it in [`unreachable_sources/`](unreachable_sources/) in the same commit that records the failure: the URLs and tools tried, what each returned, what is known instead, and how the text can be supplied. Do not work around a bot protection. When the source is obtained, keep the file and mark it `obtained`.
