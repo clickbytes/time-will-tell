@@ -10,14 +10,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by naming that decision in `answered_by`.
 
-## Q-0002 · Can a lattice walk in which each outcome is set by the particle's own clock phase reproduce the correlations of an entangled pair, and if not, which escape does it need?
-
-**Status:** open · **Needs:** data · [record](questions/Q-0002.md)
-
-**Blocks:** Q-0003, Q-0006
-
-**What would close it.** The two-particle walk of time-matters with a rest-phase variable per particle; outcomes defined as a fixed function of phase and setting; the CHSH value S computed over the phase ensemble for the standard settings. The prediction, to be fixed in the iteration record before the computation, is S ≤ 2 for every local rule. Closed by a computed S for the local rule, and by a stated minimal non-local or setting-correlated change that reaches 2√2, or by a proof that the walk admits none.
-
 ## Q-0003 · Does an equilibrium distribution of clock phases give the Born rule, and what would a non-equilibrium distribution predict that quantum mechanics does not?
 
 **Status:** open · **Needs:** data · [record](questions/Q-0003.md)
@@ -76,6 +68,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** The sealed analysis of Q-0008 run once on the data sets of Q-0009, after the author has approved the plan (T-0006). Closed by a candidate line with its significance after the correction for the look-elsewhere effect, or by the bound ε(f) over the accessible band.
 
+## Q-0011 · Does the lattice walk of time-matters supply either escape, a phase that reaches the far particle or a phase correlated with the settings?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0011.md)
+
+**What would close it.** The two-particle walk of time-matters written down with a phase variable, from its rules (not the abstract rule of I-0001), and the question asked of it whether the outcome at one particle can depend on the other particle's setting or on a phase correlated with it. Closed by a proof that the walk allows neither, or by the minimal rule it allows. The registry of time-matters (ARC-042, D5-014, D1-115) says what it already states.
+
 ## Settled
 
-None yet.
+- [Q-0002](questions/Q-0002.md) · Can a lattice walk in which each outcome is set by the particle's own clock phase reproduce the correlations of an entangled pair, and if not, which escape does it need? · answered by C-0008, C-0009, I-0001

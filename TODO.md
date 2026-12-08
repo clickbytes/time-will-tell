@@ -10,6 +10,7 @@ Generated from the task records in `tasks/`. A task is made with `python researc
 - [T-0003](tasks/T-0003.md) · Choose whether Time Will Tell is a submodule of THEORY-OF-OBJECTIVITY or of a future no-matter-what umbrella · needs author · raised in 0.1.0
 - [T-0005](tasks/T-0005.md) · Approve candidate B and the extension of the refutation conditions as a new decision · needs author · raised in 0.1.0
 - [T-0006](tasks/T-0006.md) · Approve the sealed analysis plan before any data is read · needs author · raised in 0.1.0
+- [T-0010](tasks/T-0010.md) · Update What remains in HYPOTHESIS.md after I-0001: Q-0002 is answered, Q-0011 is new · needs author · raised in 0.1.0
 
 ## Work the project can do unaided
 

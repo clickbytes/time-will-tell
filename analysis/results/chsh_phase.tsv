@@ -1,0 +1,10 @@
+case	S	standard_error
+local, common phase, exact formula	-2.000000	0.000000
+local, common phase, integral over phi	-2.000000	0.000000
+local, independent phases, exact	0.000000	0.000000
+quantum singlet, state vector	-2.828427	0.000000
+local, common phase, Monte Carlo	-2.001466	0.001732
+local, independent phases, Monte Carlo	0.002516	0.002000
+escape (i) non-local, Monte Carlo	-2.827866	0.001414
+escape (ii) setting-dependent, Monte Carlo	-2.829044	0.001414
+mutual information of escape (ii), bits, four setting pairs uniform	0.046274	0

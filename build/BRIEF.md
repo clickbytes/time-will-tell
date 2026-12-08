@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 7: 2 assumed, 3 reported, 2 open |
-| Questions | 10 open or proposed, of 10 |
+| Claims | 9: 2 assumed, 3 reported, 2 computed, 2 open |
+| Questions | 10 open or proposed, of 11 |
 | Decisions | 2 in force, 0 superseded |
-| Iterations | 1: 1 planned |
+| Iterations | 1: 1 closed |
 | Sources | 15: 1 abstract, 2 extract, 4 secondary, 8 not read |
-| Open tasks | 8, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 0 against, 0 for, 2 neutral |
+| Open tasks | 9, of which 5 wait for a decision or for someone outside |
+| Changes, by the way each cut | 1 against, 0 for, 2 neutral |
 
 ## What has been overturned
 
@@ -29,13 +29,14 @@ Nothing yet.
 - [C-0005](../claims/C-0005.md) · assumption, assumed · In the model SMASH (S-0011) the axion is the phase of a complex singlet σ whose vacuum value breaks Peccei–Quinn symmetry. With 50 µeV ≲ m_A ≲ 200 µeV it is the dark matter: a classical field that oscillates everywhere at the frequency f = m_a c²/h, so that o…
 - [C-0006](../claims/C-0006.md) · computation, reported · Demanding λ(M_Pl) = 0 and β_λ(M_Pl) = 0 does not fix the parameters of SMASH. F1 fixes only the jump δ as a function of m_ρ, F2 adds no condition on SMASH, and v_σ, and with it the axion mass, stays free.
 - [C-0007](../claims/C-0007.md) · conjecture, open · The probability of a given outcome of a quantum random source depends on the local phase of the axion dark-matter field of C-0005: p(t) = p0 [1 + ε cos(2π f t + δ)], with f = m_a c²/h and ε the coupling to be bounded. Two independent sources share the modulat…
+- [C-0008](../claims/C-0008.md) · computation, computed · In the phase model of iteration I-0001, with the outcome rule A(a, φ) = sign cos(φ − a) and a phase shared by the pair (φ₂ = φ₁ + π), the CHSH value at the settings 0, π/2, π/4, 3π/4 is S = −2, that is |S| = 2: the local bound is reached and not exceeded, and…
+- [C-0009](../claims/C-0009.md) · computation, computed · In the same model, with the outcome rule unchanged, two changes reach |S| = 2√2. (i) The outcome at B depends on the far setting a: B = −A if u < (1 + cos θ)/2, else +A, where u is a function of φ and a that is uniform and independent of A. (ii) The phase is…
 
 ## Open questions
 
 | Id | Question | Status | Needs | What would close it |
 | --- | --- | --- | --- | --- |
 | [Q-0001](../questions/Q-0001.md) | What is the hypothesis, stated so that an observation could refute it? | proposed | author | A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by nami… |
-| [Q-0002](../questions/Q-0002.md) | Can a lattice walk in which each outcome is set by the particle's own clock phase reproduce the correlations of an entangled pair, and if not, which escape does it need? | open | data | The two-particle walk of time-matters with a rest-phase variable per particle; outcomes defined as a fixed function of phase and setting; the CHSH value S computed over the phase ensemble for the standard settings. The… |
 | [Q-0003](../questions/Q-0003.md) | Does an equilibrium distribution of clock phases give the Born rule, and what would a non-equilibrium distribution predict that quantum mechanics does not? | open | data | For the version that survives Q-0002: the dynamics of the phase distribution under the walk; whether it relaxes to a distribution that gives the Born rule, and on what time scale; the size of the departure for a stated… |
 | [Q-0004](../questions/Q-0004.md) | Does the electron-channeling dip near 80.874 MeV measure an internal clock, or the Zitterbewegung of ordinary Dirac theory? | open | data | S-0005 and S-0006 at full text, S-0007 and arXiv:1409.0888 at full text, and any repetition (the RICCE2 proposal named in arXiv:1112.1273). Closed by a statement of whether any analysis requires a clock beyond the Dirac… |
 | [Q-0005](../questions/Q-0005.md) | Is the phase of a particle's internal clock observable at all? | open | data | S-0008 at full text, and the dispute with Müller, Peters and Chu recorded in time-matters. Closed by a list of the versions of C-0002 in which the phase is observable, each with the constraint it then meets, or by a sta… |
@@ -44,10 +45,11 @@ Nothing yet.
 | [Q-0008](../questions/Q-0008.md) | What analysis, sealed before any data is read, tests the modulation of C-0007 at the axion frequency? | proposed | data | A written plan that fixes: the data sets (Q-0009); the frequency grid and its spacing against the record length; the look-elsewhere correction over the grid; the coherence requirement between two independent sources (a… |
 | [Q-0009](../questions/Q-0009.md) | Which public sources of quantum randomness could test C-0007: is the entropy quantum, are the timestamps reliable, what band of f does each reach, under what licence? | proposed | data | A table with one row per source and those five entries, each from the source's documentation or a measurement and not from memory. No data is analysed in answering it. Closed by the table. |
 | [Q-0010](../questions/Q-0010.md) | Does the outcome statistics of independent quantum random sources carry a modulation at an axion frequency, and if not, what bound on ε(f) follows? | proposed | data | The sealed analysis of Q-0008 run once on the data sets of Q-0009, after the author has approved the plan (T-0006). Closed by a candidate line with its significance after the correction for the look-elsewhere effect, or… |
+| [Q-0011](../questions/Q-0011.md) | Does the lattice walk of time-matters supply either escape, a phase that reaches the far particle or a phase correlated with the settings? | proposed | data | The two-particle walk of time-matters written down with a phase variable, from its rules (not the abstract rule of I-0001), and the question asked of it whether the outcome at one particle can depend on the other partic… |
 
 ## Iterations under way
 
-- [I-0001](../iterations/I-0001.md) · planned · CHSH value of a phase model: local rules, the quantum value and the minimal escape · on Q-0002
+None.
 
 ## What waits for a decision or for someone outside
 
@@ -55,6 +57,7 @@ Nothing yet.
 - [T-0003](../tasks/T-0003.md) · decide · needs author · Choose whether Time Will Tell is a submodule of THEORY-OF-OBJECTIVITY or of a future no-matter-what umbrella
 - [T-0005](../tasks/T-0005.md) · decide · needs author · Approve candidate B and the extension of the refutation conditions as a new decision
 - [T-0006](../tasks/T-0006.md) · decide · needs author · Approve the sealed analysis plan before any data is read
+- [T-0010](../tasks/T-0010.md) · decide · needs author · Update What remains in HYPOTHESIS.md after I-0001: Q-0002 is answered, Q-0011 is new
 
 ## Latest released changes
 

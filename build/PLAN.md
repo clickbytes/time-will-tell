@@ -22,16 +22,19 @@ flowchart LR
   C_0005["axion = phase of the PQ singlet (SMASH)<br/>C-0005"]:::done
   C_0006["m_a not fixed by Planck conditions (DESSERT P10)<br/>C-0006"]:::done
   C_0007["outcome probability modulated at the axion frequency<br/>C-0007"]:::wait
+  C_0008["local phase rule: |S| = 2; singlet: 2√2<br/>C-0008"]:::done
+  C_0009["two escapes reach 2√2; one costs 0.046 bits<br/>C-0009"]:::done
   Q_0001["the hypothesis, stated so that it can fail<br/>Q-0001"]:::owner
-  Q_0002["CHSH in the walk, local rules<br/>Q-0002"]:::next
-  Q_0003["Born rule from an equilibrium phase<br/>Q-0003"]:::wait
+  Q_0002["CHSH in the walk, local rules<br/>Q-0002"]:::done
+  Q_0003["Born rule from an equilibrium phase<br/>Q-0003"]:::next
   Q_0004["channeling dip: clock or Zitterbewegung<br/>Q-0004"]:::next
   Q_0005["is the clock phase observable? (Wolf 2011)<br/>Q-0005"]:::next
-  Q_0006["bits of measurement dependence vs Hall 2010<br/>Q-0006"]:::wait
+  Q_0006["bits of measurement dependence vs Hall 2010<br/>Q-0006"]:::next
   Q_0007["cosmic Bell tests vs a field present since inflation<br/>Q-0007"]:::next
   Q_0008["sealed analysis plan, SHA-256 before data<br/>Q-0008"]:::wait
   Q_0009["candidate data sets<br/>Q-0009"]:::next
   Q_0010["the test: a coherent line or a bound ε(f)<br/>Q-0010"]:::wait
+  Q_0011["does the time-matters walk supply an escape?<br/>Q-0011"]:::next
   T_0001["approve the first formulation<br/>T-0001"]:::owner
   T_0002["read the core sources at full text<br/>T-0002"]:::next
   T_0003["umbrella: submodule of the theory?<br/>T-0003"]:::owner
@@ -41,12 +44,15 @@ flowchart LR
   T_0007["DESSERT: what ε(f) says about the desert<br/>T-0007"]:::wait
   T_0008["THEORY-OF-OBJECTIVITY: v/Λ_QCD, O6, N7–N10<br/>T-0008"]:::wait
   T_0009["quasars: epochs of the setting light<br/>T-0009"]:::wait
+  T_0010["update HYPOTHESIS.md What remains<br/>T-0010"]:::owner
   BR_I --> C_0001
   BR_A --> C_0002
   BR_I --> C_0003
   BR_A --> C_0004
   BR_I --> C_0005
   BR_B --> C_0007
+  BR_K --> C_0008
+  BR_K --> C_0009
   BR_P --> Q_0001
   BR_K --> Q_0002
   BR_A --> Q_0003
@@ -55,6 +61,7 @@ flowchart LR
   BR_K --> Q_0007
   BR_B --> Q_0008
   BR_B --> Q_0009
+  BR_K --> Q_0011
   BR_P --> T_0001
   BR_I --> T_0002
   BR_P --> T_0003
@@ -64,8 +71,11 @@ flowchart LR
   BR_S --> T_0007
   BR_S --> T_0008
   BR_S --> T_0009
+  BR_P --> T_0010
   C_0001 -.-> C_0002
   C_0001 -.-> C_0004
+  C_0002 -.-> C_0008
+  C_0002 -.-> C_0009
   C_0005 -.-> C_0006
   C_0005 -.-> C_0007
   Q_0002 --> Q_0003
@@ -88,15 +98,17 @@ flowchart LR
   classDef closed fill:#f6d0d0,stroke:#c66,stroke-dasharray:4
 ```
 
-26 nodes in 6 branches: 6 done, 6 next, 5 owner, 9 wait.
+30 nodes in 6 branches: 9 done, 8 next, 6 owner, 7 wait.
 
 ## Next: what the project can take unaided
 
-- [Q-0002](../questions/Q-0002.md) · Can a lattice walk in which each outcome is set by the particle's own clock phase reproduce the correlations of an entangled pair, and if not, which… · branch K
+- [Q-0003](../questions/Q-0003.md) · Does an equilibrium distribution of clock phases give the Born rule, and what would a non-equilibrium distribution predict that quantum mechanics doe… · branch A
 - [Q-0004](../questions/Q-0004.md) · Does the electron-channeling dip near 80.874 MeV measure an internal clock, or the Zitterbewegung of ordinary Dirac theory? · branch A
 - [Q-0005](../questions/Q-0005.md) · Is the phase of a particle's internal clock observable at all? · branch K
+- [Q-0006](../questions/Q-0006.md) · How much dependence between the clock phase and the settings does the minimal escape to 2√2 need, compared with Hall 2010? · branch K
 - [Q-0007](../questions/Q-0007.md) · What do the cosmic Bell tests with stars and quasars exclude for a common cause, and does a field present since inflation fall outside what they excl… · branch K
 - [Q-0009](../questions/Q-0009.md) · Which public sources of quantum randomness could test C-0007: is the entropy quantum, are the timestamps reliable, what band of f does each reach, un… · branch B
+- [Q-0011](../questions/Q-0011.md) · Does the lattice walk of time-matters supply either escape, a phase that reaches the far particle or a phase correlated with the settings? · branch K
 - [T-0002](../tasks/T-0002.md) · Read the four core sources at full text before the prediction of the first iteration is fixed · branch I
 
 ## Waits for the author
@@ -106,13 +118,12 @@ flowchart LR
 - [T-0003](../tasks/T-0003.md) · Choose whether Time Will Tell is a submodule of THEORY-OF-OBJECTIVITY or of a future no-matter-what umbrella · branch P
 - [T-0005](../tasks/T-0005.md) · Approve candidate B and the extension of the refutation conditions as a new decision · branch P
 - [T-0006](../tasks/T-0006.md) · Approve the sealed analysis plan before any data is read · branch P
+- [T-0010](../tasks/T-0010.md) · Update What remains in HYPOTHESIS.md after I-0001: Q-0002 is answered, Q-0011 is new · branch P
 
 ## Waits for another node
 
 - [C-0002](../claims/C-0002.md) · The outcome of a quantum measurement on a massive particle is set by the phase of its internal clock and the measurement setting · branch A
 - [C-0007](../claims/C-0007.md) · The probability of a given outcome of a quantum random source depends on the local phase of the axion dark-matter field: p(t) = p0 [1 + ε cos(2π f t… · branch B
-- [Q-0003](../questions/Q-0003.md) · Does an equilibrium distribution of clock phases give the Born rule, and what would a non-equilibrium distribution predict that quantum mechanics doe… · branch A
-- [Q-0006](../questions/Q-0006.md) · How much dependence between the clock phase and the settings does the minimal escape to 2√2 need, compared with Hall 2010? · branch K
 - [Q-0008](../questions/Q-0008.md) · What analysis, sealed before any data is read, tests the modulation of C-0007 at the axion frequency? · branch B
 - [Q-0010](../questions/Q-0010.md) · Does the outcome statistics of independent quantum random sources carry a modulation at an axion frequency, and if not, what bound on ε(f) follows? · branch B
 - [T-0007](../tasks/T-0007.md) · Return to DESSERT: what a bound on ε(f) says about the residents of the desert · branch S

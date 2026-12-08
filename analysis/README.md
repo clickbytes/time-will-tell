@@ -15,6 +15,10 @@ How a reader reproduces each number. Every calculation the records or the manusc
 
 One table row per calculation, with these columns: the claim, the script, its inputs, the command, and what a run verifies.
 
+| Claim | Script | Inputs | Command | A run verifies |
+| --- | --- | --- | --- | --- |
+| C-0008, C-0009 (iteration I-0001) | `analysis/chsh_phase.py` | the phase model written in the iteration; no external data; seed 20261208, 10⁶ pairs per setting pair | `python analysis/chsh_phase.py`, tests: `python -m unittest tests.test_chsh_phase` | the table `analysis/results/chsh_phase.tsv` (standard library only): the exact and Monte Carlo S of the local rule, the singlet value from its state vector, the two escapes, and the mutual information of the second; the test regenerates the table and compares it with the saved one |
+
 
 ## Simulations
 
