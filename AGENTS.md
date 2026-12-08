@@ -140,4 +140,4 @@ Any piece of work here may be coordinated and split into parts small enough that
 
 ## Sources that cannot be fetched
 
-When a source cannot be downloaded or read (403, a bot protection, a paywall, a failed connection), write a file about it in [`unreachable_sources/`](unreachable_sources/) in the same commit that records the failure: the URLs and tools tried, what each returned, what is known instead, and how the text can be supplied. Do not work around a bot protection. When the source is obtained, keep the file and mark it `obtained`.
+When a source cannot be downloaded or read (403, a bot protection, a paywall, a failed connection), add an entry to the one file [`unreachable_sources/README.md`](unreachable_sources/README.md) in the same commit that records the failure: the URLs and tools tried, what each returned, what is known instead, and how the text can be supplied. Do not work around a bot protection. When the source is obtained, keep the entry and mark it `obtained`.

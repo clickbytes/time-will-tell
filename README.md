@@ -143,7 +143,7 @@ time-will-tell/
 ├── decisions/             reformulations, criteria and falsifiers, fixed before the results they judge
 ├── sources/               one publication per file, with how far it was read
 ├── tasks/  iterations/    what is owed, and each question taken from a prediction to a decision
-├── unreachable_sources/   every source that could not be fetched: what was tried, what came back, what is needed
+├── unreachable_sources/   one file listing every source that could not be fetched, what was tried, what to save
 ├── manuscript/            the chapters of the paper; ORDER.txt is the reading order
 ├── analysis/  data/       the scripts behind every number, and their inputs
 ├── docs/                  FRAMEWORK.md (why the rules), ROADMAP.md (the order of work)

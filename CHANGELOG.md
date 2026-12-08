@@ -16,4 +16,4 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 - [neutral] A draft plan for the search of candidate B exists (`analysis/plans/plan-b-v1.md`, with its SHA-256), written before any data was read, with its statistic checked on synthetic data (`analysis/line_search.py`). It is not approved and names no data source; no result of any kind follows from it.
 - [against] 't Hooft 2016, Sec. 3.6.1 read: his W(c|a,b) = |sin(4c-2a-2b)|/2 is the setting-dependent phase of C-0009 in closed form and reaches 2 sqrt 2 (verified numerically here); the construction is in the literature, and the cost measure of Q-0006 is still to be computed for it.
 - [neutral] 't Hooft 2016, Sections 5.7.2 and 5.7.3 read: they restate that the settings are correlated with the hidden variables, with no measurable prediction.
-- [neutral] A folder `unreachable_sources/` records every source that could not be fetched, with what was tried and how to supply it; AGENTS.md makes it a rule.
+- [neutral] One file, `unreachable_sources/README.md`, records every source that could not be fetched, with what was tried and how to supply it; AGENTS.md makes it a rule.
