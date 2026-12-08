@@ -29,7 +29,7 @@ flowchart LR
   Q_0003["Born rule from an equilibrium phase<br/>Q-0003"]:::next
   Q_0004["channeling dip: clock or Zitterbewegung<br/>Q-0004"]:::next
   Q_0005["is the clock phase observable? (Wolf 2011)<br/>Q-0005"]:::next
-  Q_0006["bits of measurement dependence vs Hall 2010<br/>Q-0006"]:::next
+  Q_0006["measurement dependence vs Hall 2010 (M, F)<br/>Q-0006"]:::next
   Q_0007["cosmic Bell tests vs a field present since inflation<br/>Q-0007"]:::next
   Q_0008["sealed analysis plan, SHA-256 before data<br/>Q-0008"]:::wait
   Q_0009["candidate data sets<br/>Q-0009"]:::next
