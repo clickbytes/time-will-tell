@@ -1,0 +1,11 @@
+{
+  "root": "Is the randomness of a quantum measurement ignorance of a phase?",
+  "branches": {
+    "I": "Imported terms: assumed here, tested elsewhere",
+    "K": "Constraints that can end versions by reasoning",
+    "A": "Candidate A: the phase of the particle's internal clock",
+    "B": "Candidate B: the phase of the axion field",
+    "P": "The author's decisions",
+    "S": "Return to the siblings"
+  }
+}

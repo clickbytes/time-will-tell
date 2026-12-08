@@ -14,7 +14,7 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **Status:** open · **Needs:** data · [record](questions/Q-0002.md)
 
-**Blocks:** Q-0003
+**Blocks:** Q-0003, Q-0006
 
 **What would close it.** The two-particle walk of time-matters with a rest-phase variable per particle; outcomes defined as a fixed function of phase and setting; the CHSH value S computed over the phase ensemble for the standard settings. The prediction, to be fixed in the iteration record before the computation, is S ≤ 2 for every local rule. Closed by a computed S for the local rule, and by a stated minimal non-local or setting-correlated change that reaches 2√2, or by a proof that the walk admits none.
 
@@ -37,6 +37,44 @@ Generated from the question records in `questions/`: where the thinking forks, w
 **Status:** open · **Needs:** data · [record](questions/Q-0005.md)
 
 **What would close it.** S-0008 at full text, and the dispute with Müller, Peters and Chu recorded in time-matters. Closed by a list of the versions of C-0002 in which the phase is observable, each with the constraint it then meets, or by a statement that there are none.
+
+## Q-0006 · How much dependence between the clock phase and the settings does the minimal escape to 2√2 need, compared with Hall 2010?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0006.md)
+
+**Blocked by:** Q-0002
+
+**What would close it.** The minimal change found for Q-0002, its mutual information I(φ; a, b) computed with a fixed seed and a test, and the comparison with Hall 2010 read at full text. Closed by a number with its denominator and a statement whether it is above or below the bound the paper gives.
+
+## Q-0007 · What do the cosmic Bell tests with stars and quasars exclude for a common cause, and does a field present since inflation fall outside what they exclude?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0007.md)
+
+**What would close it.** Both papers read at full text, with the time window each excludes, and a statement whether a shared field that reaches the choice of settings is excluded by it. The quasars project may supply the epochs (T-0009). Closed by a list of the common causes excluded and of those not, each with the limit.
+
+## Q-0008 · What analysis, sealed before any data is read, tests the modulation of C-0007 at the axion frequency?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0008.md)
+
+**Blocks:** Q-0010
+
+**What would close it.** A written plan that fixes: the data sets (Q-0009); the frequency grid and its spacing against the record length; the look-elsewhere correction over the grid; the coherence requirement between two independent sources (a common f and a phase within the coherence time of the field); the treatment of instrumental lines; the detection threshold and the bound to be quoted if nothing is found. Its SHA-256 is committed before any data is read. Closed by the committed plan and the author's approval of it (T-0006).
+
+## Q-0009 · Which public sources of quantum randomness could test C-0007: is the entropy quantum, are the timestamps reliable, what band of f does each reach, under what licence?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0009.md)
+
+**Blocks:** Q-0010
+
+**What would close it.** A table with one row per source and those five entries, each from the source's documentation or a measurement and not from memory. No data is analysed in answering it. Closed by the table.
+
+## Q-0010 · Does the outcome statistics of independent quantum random sources carry a modulation at an axion frequency, and if not, what bound on ε(f) follows?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0010.md)
+
+**Blocked by:** Q-0008, Q-0009
+
+**What would close it.** The sealed analysis of Q-0008 run once on the data sets of Q-0009, after the author has approved the plan (T-0006). Closed by a candidate line with its significance after the correction for the look-elsewhere effect, or by the bound ε(f) over the accessible band.
 
 ## Settled
 

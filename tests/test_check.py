@@ -176,6 +176,8 @@ CASES = {
     "branch": (released, "pyproject.toml", {"RESEARCH_BRANCH": "version/0.9"}),
     "readme": (lambda r: write(r, "tools/readme-template.md", read(r, "tools/readme-template.md") + "\nIt has 37 claims.\n"),
                "tools/readme-template.md"),
+    # an open question with no branch would be missing from build/PLAN.md
+    "plan": (lambda r: add(r, "questions/Q-9001.md", QUESTION, "Q-9001"), "questions/Q-9001.md"),
 }
 
 # Rules inside a check that the table above does not reach, each seen to fail too.
@@ -208,6 +210,14 @@ MORE = [
                                    read(r, "tools/readme-template.md") + "\n<!-- table: clues -->\n"),
      "tools/readme-template.md"),
     ("evidence", lambda r: claim(r, "proof:", "proof: proofs/C-9001.md"), "claims/C-9001.md"),
+    # two questions that block each other lie on a circle, however well their fields mirror
+    ("plan", lambda r: (add(r, "questions/Q-9001.md", QUESTION.replace("blocks: []", "blocks: [Q-9002]")
+                            .replace("blocked_by: []", "blocked_by: [Q-9002]"), "Q-9001"),
+                        add(r, "questions/Q-9002.md", QUESTION.replace("Q-9001", "Q-9002").replace("blocks: []", "blocks: [Q-9001]")
+                            .replace("blocked_by: []", "blocked_by: [Q-9001]"), "Q-9002")),
+     "questions/Q-9001.md"),
+    ("fields", lambda r: add(r, "questions/Q-9001.md", QUESTION.replace("needs: [data]", "needs: [data]\nbranch: Z"), "Q-9001"),
+     "questions/Q-9001.md"),
 ]
 
 

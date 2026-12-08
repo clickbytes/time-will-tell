@@ -531,6 +531,113 @@ def brief(k):
     return "\n".join(out)
 
 
+# The plan: every claim, question and task that names a branch is a node; the edges are the fields
+# blocks, blocked_by and assumes. A node's colour is computed from its status, its needs and its blockers.
+PLAN_NODE_KINDS = ["claim", "question", "task"]
+SETTLED = {"claim": ["assumed", "reported", "checked", "reproduced", "computed", "derived", "refuted", "withdrawn"],
+           "question": ["answered", "closed"], "task": ["done", "dropped", "superseded"]}
+
+
+def plan_nodes(k):
+    return {r["id"]: r for kind in PLAN_NODE_KINDS for r in k[kind] if r["fields"].get("branch")}
+
+
+def plan_edge_list(k):
+    """[(from, to, how)]: `from` stands before `to`. how is 'blocks' or 'assumes'."""
+    edges = set()
+    for kind in PLAN_NODE_KINDS:
+        for r in k[kind]:
+            for i in R.aslist(r, "blocks"):
+                edges.add((r["id"], i, "blocks"))
+            for i in R.aslist(r, "blocked_by"):
+                edges.add((i, r["id"], "blocks"))
+            if kind == "claim":
+                for i in R.aslist(r, "assumes"):
+                    edges.add((i, r["id"], "assumes"))
+    return sorted(edges)
+
+
+def plan_edges(k):
+    return [(a, b) for a, b, _ in plan_edge_list(k)]
+
+
+def _settled(r):
+    return r["fields"].get("status") in SETTLED[r["kind"]]
+
+
+def plan_class(r, by_id, edges):
+    f, kind = r["fields"], r["kind"]
+    if kind == "claim":
+        return {"refuted": "closed", "withdrawn": "closed", "open": "wait"}.get(f.get("status"), "done")
+    if _settled(r):
+        return "closed" if f.get("status") in ("dropped", "superseded") else "done"
+    if kind == "task" and (f.get("sort") == "decide" or "author" in R.aslist(r, "needs")):
+        return "owner"
+    waiting = [a for a, b, how in edges if b == r["id"] and how == "blocks" and a in by_id and not _settled(by_id[a])]
+    if waiting or (kind == "task" and f.get("sort") == "blocked"):
+        return "wait"
+    return "owner" if "author" in R.aslist(r, "needs") else "next"
+
+
+def _node_text(r):
+    f = r["fields"]
+    text = f.get("label") or R.one_line(_plain(f.get("title", "")), 64)
+    return text.replace('"', "'").replace("<", "‹").replace(">", "›") + "<br/>" + r["id"]
+
+
+def _nid(ident):
+    return ident.replace("-", "_")
+
+
+def plan(k):
+    nodes = plan_nodes(k)
+    every = {r["id"]: r for kind in PLAN_NODE_KINDS for r in k[kind]}
+    edges = [e for e in plan_edge_list(k) if e[0] in nodes and e[1] in nodes]
+    allowed = plan_edge_list(k)
+    classes = {i: plan_class(r, every, allowed) for i, r in nodes.items()}
+    out = [NOTE, "", "# Plan", "",
+           "The tree of the work, drawn from the records: a claim, a question or a task that names a branch is a "
+           "node, its colour is computed from its status and its blockers, and the arrows are the fields "
+           "`blocks`, `blocked_by` and `assumes`. Nothing here is typed by hand; a node is added with "
+           "`python research.py set ID branch K`, and its short text with `label`.", "",
+           "Green: done or assumed. Yellow: the next step, which the project can take unaided. Orange: the "
+           "author's. Grey, dashed: waits for another node. Red, dashed: closed without result.", "",
+           "```mermaid", "flowchart LR", '  ROOT["%s"]:::root' % R.PLAN["root"].replace('"', "'")]
+    for b, name in R.PLAN["branches"].items():
+        if any(r["fields"]["branch"] == b for r in nodes.values()):
+            out.append('  ROOT --> BR_%s["%s · %s"]:::branch' % (b, b, name.replace('"', "'")))
+    for i, r in sorted(nodes.items()):
+        out.append('  %s["%s"]:::%s' % (_nid(i), _node_text(r), classes[i]))
+    for i, r in sorted(nodes.items()):
+        same = [a for a, b, _ in edges if b == i and nodes[a]["fields"]["branch"] == r["fields"]["branch"]]
+        if not same:
+            out.append("  BR_%s --> %s" % (r["fields"]["branch"], _nid(i)))
+    for a, b, how in edges:
+        out.append("  %s %s %s" % (_nid(a), "-.->" if how == "assumes" else "-->", _nid(b)))
+    out += ["",
+            "  classDef root fill:#222,color:#fff",
+            "  classDef branch fill:#eee,stroke:#999",
+            "  classDef done fill:#d8f0d8,stroke:#6a6",
+            "  classDef next fill:#fff3b0,stroke:#cb0",
+            "  classDef owner fill:#ffd6a5,stroke:#d80",
+            "  classDef wait fill:#e8e8e8,stroke:#999,stroke-dasharray:4",
+            "  classDef closed fill:#f6d0d0,stroke:#c66,stroke-dasharray:4",
+            "```", ""]
+    count = {}
+    for c in classes.values():
+        count[c] = count.get(c, 0) + 1
+    out.append("%d nodes in %d branches: %s." % (
+        len(nodes), len({r["fields"]["branch"] for r in nodes.values()}),
+        _spell(count, ["done", "next", "owner", "wait", "closed"])))
+    for cls, head in (("next", "Next: what the project can take unaided"), ("owner", "Waits for the author"),
+                      ("wait", "Waits for another node")):
+        group = [i for i in sorted(nodes) if classes[i] == cls]
+        out += ["", "## %s" % head, ""]
+        out += ["- %s · %s · branch %s" % (_link(nodes[i], "../"), _plain(nodes[i]["fields"].get("title", ""), 150),
+                                            nodes[i]["fields"]["branch"]) for i in group] or ["Nothing."]
+    return "\n".join(out) + "\n"
+
+
 def outputs():
     k = _by_kind()
     return {
@@ -541,6 +648,7 @@ def outputs():
         "claims/README.md": claims_index(k),
         "build/paper.md": paper(k),
         "build/BRIEF.md": brief(k),
+        "build/PLAN.md": plan(k),
     }
 
 

@@ -110,6 +110,8 @@ def cmd_new(args):
     R.write_text(R.path(R.LEDGER), ledger.rstrip("\n") + "\n" + ident + "\n")
     print("made %s" % rel)
     print("Fill its sections, then run `python build.py`. Until then `python build.py --check` refuses it.")
+    if kind in ("question", "task"):
+        print("A live %s also needs a branch of the plan: `python research.py set %s branch K` (letters: tools/plan.json)." % (kind, ident))
     return 0
 
 
@@ -173,6 +175,9 @@ COMMANDS = {"stat": cmd_stat, "show": cmd_show, "context": cmd_context, "work": 
 
 
 def main(argv):
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     if not argv or argv[0] not in COMMANDS:
         print(__doc__)
         return 0 if not argv else 1

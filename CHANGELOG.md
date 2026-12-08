@@ -8,3 +8,4 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 
 - [neutral] The repository starts from the research boilerplate: records, one validator, generated views (D-0001). `main` is an index and each iteration is one branch `version/0.Y`; the README is compiled from the records and `VERSIONS.md` lists the released versions.
+- [neutral] The tree of the work is drawn from the records: `build/PLAN.md`, with a `branch` and a `label` on claims, questions and tasks, and the validator's `plan` check. The axion enters as an imported term (C-0005, C-0006) and as one open conjecture (C-0007), candidate B, whose refutation condition waits for the author (T-0005). Nothing in HYPOTHESIS.md changes.

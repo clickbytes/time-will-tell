@@ -172,6 +172,7 @@ id: Q-9001
 kind: question
 title: "A question written by the self-test"
 status: open
+branch: K
 needs: [data]
 blocks: []
 blocked_by: []

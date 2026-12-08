@@ -79,13 +79,21 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(self.run_py("build.py", "--check").returncode, 0)
 
     def test_set_changes_one_field_and_rebuilds(self):
-        ident, rel = self.new("question", "A question")
+        ident, rel = self.new("question", "A question", "--branch", "K")
         self.fill(rel, "The question", "What would close it")
         r = self.run_py("research.py", "set", ident, "status", "open")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("status: open", self.read(rel))
         self.assertIn(ident, self.read("OPEN_QUESTIONS.md"))
         self.assertEqual(self.run_py("build.py", "--check").returncode, 0)
+
+    def test_a_live_question_without_a_branch_is_refused_with_the_command_that_mends_it(self):
+        ident, rel = self.new("question", "A question")
+        self.fill(rel, "The question", "What would close it")
+        r = self.run_py("build.py", "--check")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("[plan] %s" % rel, r.stdout)
+        self.assertIn("research.py set %s branch" % ident, r.stdout)
 
     def test_set_is_undone_when_the_validator_refuses_it(self):
         ident, rel = self.new("task", "A task")

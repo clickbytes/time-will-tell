@@ -12,7 +12,8 @@ Records are the source of truth; the tables of the paper, the README and the lis
 1. Decide the kind. A statement that can be checked is a **claim**. A fork in the thinking is a **question**. A reformulation of the hypothesis, a criterion, a falsifier or a definition is a **decision**. A thing owed is a **task**. A publication or dataset is a **source**.
 2. `python research.py new KIND "TITLE"`, with fields as `--field value` (for example `--type observation --sources S-0003`). It takes the next identifier and registers it in `IDS.txt`.
 3. Fill every section the template shows. The validator refuses a record whose carrying sections are empty.
-4. `python build.py`, then read `python research.py stat` before writing the commit message.
+4. Give an open question or task a `branch` (`--branch K`, the letters are in `tools/plan.json`) and a short `--label` for `build/PLAN.md`; `blocks` and `blocked_by` draw its arrows. The validator refuses a live one without a branch.
+5. `python build.py`, then read `python research.py stat` before writing the commit message.
 
 ## For a claim
 

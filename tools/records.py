@@ -10,6 +10,7 @@ two parsers of one fact is a defect, not a convenience.
 """
 
 import io
+import json
 import os
 import re
 import subprocess
@@ -19,6 +20,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # What a question or a task needs before it can move. `data` is the only value
 # that means the project can do it unaided.
 NEEDS = ["data", "access", "laboratory", "field", "author", "person"]
+
+# The plan: its root question and its branches, kept in tools/plan.json. A claim, a question or a task
+# names its branch in the optional field `branch`, and a short label for the plan in `label`.
+with io.open(os.path.join(ROOT, "tools", "plan.json"), encoding="utf-8") as _f:
+    PLAN = json.load(_f)
+BRANCHES = list(PLAN["branches"])
 
 # Which way a change cut for the hypothesis. Every changelog entry carries one.
 DIRECTIONS = ["for", "against", "neutral"]
@@ -40,6 +47,7 @@ KINDS = {
                        "derived", "open", "refuted", "withdrawn"],
             "novelty": ["known", "reformulation", "new", "unknown"],
             "statement_check": ["found", "found in part", "differs", "not found", "not compared"],
+            "branch": BRANCHES,
         },
         "sections": ["Statement", "Evidence", "Alternative explanation",
                      "What would end it", "Against the source"],
@@ -51,7 +59,7 @@ KINDS = {
         "required": ["id", "kind", "title", "status", "needs", "blocks",
                      "blocked_by", "answered_by", "introduced"],
         "lists": ["needs", "blocks", "blocked_by", "answered_by"],
-        "enums": {"status": ["proposed", "open", "answered", "closed"]},
+        "enums": {"status": ["proposed", "open", "answered", "closed"], "branch": BRANCHES},
         "sections": ["The question", "What would close it", "Where it stands"],
         "nonempty": ["The question", "What would close it"],
     },
@@ -70,10 +78,12 @@ KINDS = {
         "folder": "tasks",
         "prefix": "T",
         "required": ["id", "kind", "title", "status", "sort", "needs", "raised"],
-        "lists": ["needs"],
+        # `blocks` and `blocked_by` are optional here: they only draw the edges of the plan.
+        "lists": ["needs", "blocks", "blocked_by"],
         "enums": {
             "status": ["open", "done", "dropped", "superseded"],
             "sort": ["work", "decide", "blocked"],
+            "branch": BRANCHES,
         },
         "sections": ["The item", "Where it stands"],
         "nonempty": ["The item"],

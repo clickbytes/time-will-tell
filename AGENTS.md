@@ -24,6 +24,8 @@ Whoever you are, a person or an agent, read this before changing anything. Why e
 | source | `sources/S-NNNN.md` | one publication or dataset and how far it was read | its reading level, as it is read further |
 | iteration | `iterations/I-NNNN.md` | one question taken from a prediction to a decision | filled in order; the prediction is fixed before the result |
 
+**The plan.** `build/PLAN.md` is the tree of the work, drawn from the records. A claim, a question or a task that names a `branch` (one of those in `tools/plan.json`) is a node, with an optional short `label` for the diagram; the arrows are `blocks`, `blocked_by` and `assumes`, and a task may carry `blocks` and `blocked_by` too. Its colour is computed: done, next (the project can take it unaided), the author's, waiting, closed. An open question or task without a branch is refused, so that nothing live is missing from the plan. Never edit it; change the records.
+
 `python research.py new KIND "TITLE"` makes one from its template with the next identifier. `python research.py set ID FIELD VALUE` changes one field and is undone if the validator refuses it. An identifier is never reused and a record is never deleted.
 
 ## How claims are handled

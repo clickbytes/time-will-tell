@@ -8,7 +8,7 @@
 
 **Read it as one document:** [HTML](https://clickbytes.github.io/time-will-tell/) · [PDF](https://clickbytes.github.io/time-will-tell/paper.pdf) · [all releases](https://github.com/clickbytes/time-will-tell/releases). The document is assembled from [`manuscript/`](manuscript/) and the records, and rebuilt on every push to `main` after the validator and every test suite pass.
 
-**Where things stand:** [`build/BRIEF.md`](build/BRIEF.md) (the state on one page, leading with what was overturned) · [`HYPOTHESIS.md`](HYPOTHESIS.md) (the formulation) · [`docs/ROADMAP.md`](docs/ROADMAP.md) (the order of work).
+**Where things stand:** [`build/BRIEF.md`](build/BRIEF.md) (the state on one page, leading with what was overturned) · [`HYPOTHESIS.md`](HYPOTHESIS.md) (the formulation) · [`build/PLAN.md`](build/PLAN.md) (the tree of the work, drawn from the records) · [`docs/ROADMAP.md`](docs/ROADMAP.md) (the order of work).
 
 Author: Paweł Potępa (clickbytes).
 

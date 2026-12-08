@@ -8,6 +8,8 @@ Generated from the task records in `tasks/`. A task is made with `python researc
 
 - [T-0001](tasks/T-0001.md) · Write the first formulation of the hypothesis and choose the question of the first iteration · needs author · raised in 0.1.0
 - [T-0003](tasks/T-0003.md) · Choose whether Time Will Tell is a submodule of THEORY-OF-OBJECTIVITY or of a future no-matter-what umbrella · needs author · raised in 0.1.0
+- [T-0005](tasks/T-0005.md) · Approve candidate B and the extension of the refutation conditions as a new decision · needs author · raised in 0.1.0
+- [T-0006](tasks/T-0006.md) · Approve the sealed analysis plan before any data is read · needs author · raised in 0.1.0
 
 ## Work the project can do unaided
 
@@ -19,8 +21,10 @@ Nothing.
 
 ## Blocked
 
-Nothing.
+- [T-0007](tasks/T-0007.md) · Return to DESSERT: what a bound on ε(f) says about the residents of the desert · needs data · raised in 0.1.0
+- [T-0008](tasks/T-0008.md) · Return to THEORY-OF-OBJECTIVITY: an oscillating field that moves outcome statistics would also move v/Λ_QCD; compare with O6 and N7–N10 · needs data · raised in 0.1.0
+- [T-0009](tasks/T-0009.md) · Take from quasars the epochs of the light that chose the settings of the cosmic Bell tests · needs data · raised in 0.1.0
 
 ## Closed
 
-None.
+1 done.

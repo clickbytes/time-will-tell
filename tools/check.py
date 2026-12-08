@@ -156,6 +156,9 @@ def check_links(s):
     for r in s.of("claim"):
         _refs(s, r, "assumes", ["claim"])
         _refs(s, r, "sources", ["source"])
+    for r in s.of("task"):
+        _refs(s, r, "blocks", ["claim", "question", "task"])
+        _refs(s, r, "blocked_by", ["claim", "question", "task"])
     for r in s.of("question"):
         for t in _refs(s, r, "blocks", ["question"]):
             if r["id"] not in R.aslist(t, "blocked_by"):
@@ -172,6 +175,32 @@ def check_links(s):
             _refs(s, r, "superseded_by", ["decision"])
     for r in s.of("iteration"):
         _refs(s, r, "question", ["question"])
+
+
+def check_plan(s):
+    """The plan shows everything that is live: an open question or task has a branch, and no edge runs in a circle."""
+    for r in s.good:
+        if r["kind"] == "question" and r["fields"].get("status") in ("proposed", "open") or                 r["kind"] == "task" and r["fields"].get("status") == "open":
+            if not r["fields"].get("branch"):
+                s.err("plan", r["path"], "is live and has no branch, so build/PLAN.md would not show it; "
+                      "run `python research.py set %s branch K` (branches: %s)" % (r["id"], ", ".join(R.BRANCHES)))
+    edges = generate.plan_edges(generate._by_kind())
+    after = {}
+    for a, b in edges:
+        after.setdefault(a, []).append(b)
+    state = {}
+
+    def walk(node, trail):
+        state[node] = 1
+        for nxt in after.get(node, []):
+            if state.get(nxt) == 1:
+                s.err("plan", s.by_id[nxt]["path"] if nxt in s.by_id else nxt, "lies on a circle of blocks and blocked_by: %s" % " -> ".join(trail + [node, nxt]))
+            elif nxt not in state:
+                walk(nxt, trail + [node])
+        state[node] = 2
+    for node in sorted(after):
+        if node not in state:
+            walk(node, [])
 
 
 def check_status(s):
@@ -400,6 +429,7 @@ CHECKS = [
     ("sections", check_sections),
     ("ledger", check_ledger),
     ("links", check_links),
+    ("plan", check_plan),
     ("status", check_status),
     ("evidence", check_evidence),
     ("sources", check_sources),

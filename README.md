@@ -9,7 +9,7 @@
 
 **Read it as one document:** [HTML](https://clickbytes.github.io/time-will-tell/) · [PDF](https://clickbytes.github.io/time-will-tell/paper.pdf) · [all releases](https://github.com/clickbytes/time-will-tell/releases). The document is assembled from [`manuscript/`](manuscript/) and the records, and rebuilt on every push to `main` after the validator and every test suite pass.
 
-**Where things stand:** [`build/BRIEF.md`](build/BRIEF.md) (the state on one page, leading with what was overturned) · [`HYPOTHESIS.md`](HYPOTHESIS.md) (the formulation) · [`docs/ROADMAP.md`](docs/ROADMAP.md) (the order of work).
+**Where things stand:** [`build/BRIEF.md`](build/BRIEF.md) (the state on one page, leading with what was overturned) · [`HYPOTHESIS.md`](HYPOTHESIS.md) (the formulation) · [`build/PLAN.md`](build/PLAN.md) (the tree of the work, drawn from the records) · [`docs/ROADMAP.md`](docs/ROADMAP.md) (the order of work).
 
 Author: Paweł Potępa (clickbytes).
 
@@ -43,6 +43,9 @@ Every claim of the project, with its standing: ✅ checked, computed, reproduced
 | The outcome of a quantum measurement on a massive particle is set by the phase of its internal clock and the measurement setting | conjecture | ⚖ open | unknown | [C-0002](claims/C-0002.md) |
 | No model in which each outcome depends only on its particle's own variables and its local setting reproduces the quantum correlations of an entangled pair | theorem | 📥 reported | known | [C-0003](claims/C-0003.md) |
 | An electron-channeling experiment found an 8% transmission dip near 80.874 MeV, where atomic collisions match the electron's internal-clock frequency | observation | 📥 reported | known | [C-0004](claims/C-0004.md) |
+| In the model SMASH the axion is the phase of a complex Peccei–Quinn singlet, and as dark matter it is a classical field oscillating everywhere at m_a c²/h | assumption | 📌 assumed | known | [C-0005](claims/C-0005.md) |
+| Demanding λ(M_Pl) = 0 and β_λ(M_Pl) = 0 does not fix the parameters of SMASH: v_σ, and with it the axion mass, stays free | computation | 📥 reported | unknown | [C-0006](claims/C-0006.md) |
+| The probability of a given outcome of a quantum random source depends on the local phase of the axion dark-matter field: p(t) = p0 [1 + ε cos(2π f t + δ)] with f = m_a c²/h | conjecture | ⚖ open | unknown | [C-0007](claims/C-0007.md) |
 
 ## State
 
@@ -63,8 +66,8 @@ Nothing has been refuted yet.
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0002 Can a lattice walk in which each outcome is set by the particle's own clock phase reproduce the correlations of an entangled pair, and if not, which escape does it need?<br>Q-0003 Does an equilibrium distribution of clock phases give the Born rule, and what would a non-equilibrium distribution predict that quantum mechanics does not?<br>Q-0004 Does the electron-channeling dip near 80.874 MeV measure an internal clock, or the Zitterbewegung of ordinary Dirac theory?<br>Q-0005 Is the phase of a particle's internal clock observable at all?<br>T-0002 Read the four core sources at full text before the prediction of the first iteration is fixed |
-| author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0003 Choose whether Time Will Tell is a submodule of THEORY-OF-OBJECTIVITY or of a future no-matter-what umbrella |
+| data (the project can do these unaided) | Q-0002 Can a lattice walk in which each outcome is set by the particle's own clock phase reproduce the correlations of an entangled pair, and if not, which escape does it need?<br>Q-0003 Does an equilibrium distribution of clock phases give the Born rule, and what would a non-equilibrium distribution predict that quantum mechanics does not?<br>Q-0004 Does the electron-channeling dip near 80.874 MeV measure an internal clock, or the Zitterbewegung of ordinary Dirac theory?<br>Q-0005 Is the phase of a particle's internal clock observable at all?<br>Q-0006 How much dependence between the clock phase and the settings does the minimal escape to 2√2 need, compared with Hall 2010?<br>Q-0007 What do the cosmic Bell tests with stars and quasars exclude for a common cause, and does a field present since inflation fall outside what they exclude?<br>Q-0008 What analysis, sealed before any data is read, tests the modulation of C-0007 at the axion frequency?<br>Q-0009 Which public sources of quantum randomness could test C-0007: is the entropy quantum, are the timestamps reliable, what band of f does each reach, under what licence?<br>Q-0010 Does the outcome statistics of independent quantum random sources carry a modulation at an axion frequency, and if not, what bound on ε(f) follows?<br>T-0002 Read the four core sources at full text before the prediction of the first iteration is fixed<br>T-0007 Return to DESSERT: what a bound on ε(f) says about the residents of the desert<br>T-0008 Return to THEORY-OF-OBJECTIVITY: an oscillating field that moves outcome statistics would also move v/Λ_QCD; compare with O6 and N7–N10<br>T-0009 Take from quasars the epochs of the light that chose the settings of the cosmic Bell tests |
+| author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0003 Choose whether Time Will Tell is a submodule of THEORY-OF-OBJECTIVITY or of a future no-matter-what umbrella<br>T-0005 Approve candidate B and the extension of the refutation conditions as a new decision<br>T-0006 Approve the sealed analysis plan before any data is read |
 
 ## Chapters
 

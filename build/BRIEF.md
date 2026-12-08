@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 4: 1 assumed, 2 reported, 1 open |
-| Questions | 5 open or proposed, of 5 |
+| Claims | 7: 2 assumed, 3 reported, 2 open |
+| Questions | 10 open or proposed, of 10 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 0: none |
-| Sources | 10: 1 abstract, 1 extract, 3 secondary, 5 not read |
-| Open tasks | 3, of which 2 wait for a decision or for someone outside |
-| Changes, by the way each cut | 0 against, 0 for, 1 neutral |
+| Sources | 15: 1 abstract, 2 extract, 4 secondary, 8 not read |
+| Open tasks | 8, of which 4 wait for a decision or for someone outside |
+| Changes, by the way each cut | 0 against, 0 for, 2 neutral |
 
 ## What has been overturned
 
@@ -26,6 +26,9 @@ Nothing yet.
 - [C-0002](../claims/C-0002.md) · conjecture, open · For a massive particle, the outcome of one run of a measurement is a definite function of the phase of the particle's internal clock (C-0001) at the moment of interaction and of the measurement setting. The quantum probabilities are the distribution of that p…
 - [C-0003](../claims/C-0003.md) · theorem, reported · Bell's theorem: if each outcome of a two-particle experiment is a function of variables carried by its own particle and of its own local setting, and the settings are chosen independently of those variables, the correlations obey the CHSH bound |S| ≤ 2. Quant…
 - [C-0004](../claims/C-0004.md) · observation, reported · For about 80 MeV electrons aligned with the ⟨110⟩ direction of a 1 µm silicon crystal, the transmission at 0° shows an 8% dip within 0.5% of 80.874 MeV, the energy at which the frequency of collisions with the atoms of the string matches the frequency mc²/h o…
+- [C-0005](../claims/C-0005.md) · assumption, assumed · In the model SMASH (S-0011) the axion is the phase of a complex singlet σ whose vacuum value breaks Peccei–Quinn symmetry. With 50 µeV ≲ m_A ≲ 200 µeV it is the dark matter: a classical field that oscillates everywhere at the frequency f = m_a c²/h, so that o…
+- [C-0006](../claims/C-0006.md) · computation, reported · Demanding λ(M_Pl) = 0 and β_λ(M_Pl) = 0 does not fix the parameters of SMASH. F1 fixes only the jump δ as a function of m_ρ, F2 adds no condition on SMASH, and v_σ, and with it the axion mass, stays free.
+- [C-0007](../claims/C-0007.md) · conjecture, open · The probability of a given outcome of a quantum random source depends on the local phase of the axion dark-matter field of C-0005: p(t) = p0 [1 + ε cos(2π f t + δ)], with f = m_a c²/h and ε the coupling to be bounded. Two independent sources share the modulat…
 
 ## Open questions
 
@@ -36,6 +39,11 @@ Nothing yet.
 | [Q-0003](../questions/Q-0003.md) | Does an equilibrium distribution of clock phases give the Born rule, and what would a non-equilibrium distribution predict that quantum mechanics does not? | open | data | For the version that survives Q-0002: the dynamics of the phase distribution under the walk; whether it relaxes to a distribution that gives the Born rule, and on what time scale; the size of the departure for a stated… |
 | [Q-0004](../questions/Q-0004.md) | Does the electron-channeling dip near 80.874 MeV measure an internal clock, or the Zitterbewegung of ordinary Dirac theory? | open | data | S-0005 and S-0006 at full text, S-0007 and arXiv:1409.0888 at full text, and any repetition (the RICCE2 proposal named in arXiv:1112.1273). Closed by a statement of whether any analysis requires a clock beyond the Dirac… |
 | [Q-0005](../questions/Q-0005.md) | Is the phase of a particle's internal clock observable at all? | open | data | S-0008 at full text, and the dispute with Müller, Peters and Chu recorded in time-matters. Closed by a list of the versions of C-0002 in which the phase is observable, each with the constraint it then meets, or by a sta… |
+| [Q-0006](../questions/Q-0006.md) | How much dependence between the clock phase and the settings does the minimal escape to 2√2 need, compared with Hall 2010? | proposed | data | The minimal change found for Q-0002, its mutual information I(φ; a, b) computed with a fixed seed and a test, and the comparison with Hall 2010 read at full text. Closed by a number with its denominator and a statement… |
+| [Q-0007](../questions/Q-0007.md) | What do the cosmic Bell tests with stars and quasars exclude for a common cause, and does a field present since inflation fall outside what they exclude? | proposed | data | Both papers read at full text, with the time window each excludes, and a statement whether a shared field that reaches the choice of settings is excluded by it. The quasars project may supply the epochs (T-0009). Closed… |
+| [Q-0008](../questions/Q-0008.md) | What analysis, sealed before any data is read, tests the modulation of C-0007 at the axion frequency? | proposed | data | A written plan that fixes: the data sets (Q-0009); the frequency grid and its spacing against the record length; the look-elsewhere correction over the grid; the coherence requirement between two independent sources (a… |
+| [Q-0009](../questions/Q-0009.md) | Which public sources of quantum randomness could test C-0007: is the entropy quantum, are the timestamps reliable, what band of f does each reach, under what licence? | proposed | data | A table with one row per source and those five entries, each from the source's documentation or a measurement and not from memory. No data is analysed in answering it. Closed by the table. |
+| [Q-0010](../questions/Q-0010.md) | Does the outcome statistics of independent quantum random sources carry a modulation at an axion frequency, and if not, what bound on ε(f) follows? | proposed | data | The sealed analysis of Q-0008 run once on the data sets of Q-0009, after the author has approved the plan (T-0006). Closed by a candidate line with its significance after the correction for the look-elsewhere effect, or… |
 
 ## Iterations under way
 
@@ -45,6 +53,8 @@ None.
 
 - [T-0001](../tasks/T-0001.md) · decide · needs author · Write the first formulation of the hypothesis and choose the question of the first iteration
 - [T-0003](../tasks/T-0003.md) · decide · needs author · Choose whether Time Will Tell is a submodule of THEORY-OF-OBJECTIVITY or of a future no-matter-what umbrella
+- [T-0005](../tasks/T-0005.md) · decide · needs author · Approve candidate B and the extension of the refutation conditions as a new decision
+- [T-0006](../tasks/T-0006.md) · decide · needs author · Approve the sealed analysis plan before any data is read
 
 ## Latest released changes
 
