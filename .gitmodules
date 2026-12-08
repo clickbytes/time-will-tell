@@ -2,7 +2,7 @@
 	path = related/time-matters
 	url = https://github.com/clickbytes/time-matters.git
 [submodule "related/THEORY-OF-OBJECTIVITY"]
-	path = related/THEORY-OF-OBJECTIVITY
+	path = related/theory-of-objectivity
 	url = https://github.com/clickbytes/THEORY-OF-OBJECTIVITY.git
 [submodule "related/dessert"]
 	path = related/dessert

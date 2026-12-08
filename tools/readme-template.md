@@ -84,7 +84,7 @@ Nothing is published unless the validator and every test suite pass. Each docume
 
 ## Related projects
 
-The sibling repositories are git submodules under [`related/`](related/), read-only here.
+The sibling repositories are git submodules under [`related/`](related/). They are developed in parallel, each in its own repository; a change to one is made there, and its pointer here is moved by a commit of its own.
 
 | Project | What it holds | What this project takes from it |
 |---|---|---|
@@ -109,7 +109,7 @@ time-will-tell/
 ├── analysis/  data/       the scripts behind every number, and their inputs
 ├── docs/                  FRAMEWORK.md (why the rules), ROADMAP.md (the order of work)
 ├── build/                 generated: BRIEF.md, paper.md
-├── related/               the sibling repositories (git submodules, read-only)
+├── related/               the sibling repositories (git submodules, developed in parallel)
 ├── tools/                 validator, generator, release, renderer; document.css, pdf-header.tex
 ├── tests/                 the validator and the tools
 └── .github/workflows/     ci.yml, document.yml, release.yml, findings.yml
