@@ -47,7 +47,7 @@ Every claim of the project, with its standing: ✅ checked, computed, reproduced
 | Demanding λ(M_Pl) = 0 and β_λ(M_Pl) = 0 does not fix the parameters of SMASH: v_σ, and with it the axion mass, stays free | computation | 📥 reported | unknown | [C-0006](claims/C-0006.md) |
 | The probability of a given outcome of a quantum random source depends on the local phase of the axion dark-matter field: p(t) = p0 [1 + ε cos(2π f t + δ)] with f = m_a c²/h | conjecture | ⚖ open | new | [C-0007](claims/C-0007.md) |
 | In the phase model of I-0001, a local rule with a phase shared by the pair reaches \|S\| = 2 and no more, and the singlet reaches 2√2 | computation | ✅ computed | known | [C-0008](claims/C-0008.md) |
-| In the same model two changes reach 2√2 with the same outcome rule: an outcome at B that depends on the far setting, and a phase drawn from a distribution that depends on the settings, the second at 0.046 bits for the four usual setting pairs | computation | ✅ computed | unknown | [C-0009](claims/C-0009.md) |
+| In the same model two changes reach 2√2 with the same outcome rule: an outcome at B that depends on the far setting, and a phase drawn from a distribution that depends on the settings, the second at 0.046 bits for the four usual setting pairs | computation | ✅ computed | reformulation | [C-0009](claims/C-0009.md) |
 
 ## State
 
