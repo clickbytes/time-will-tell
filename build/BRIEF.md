@@ -12,9 +12,9 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Questions | 10 open or proposed, of 11 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 1: 1 closed |
-| Sources | 19: 2 fulltext, 4 abstract, 6 extract, 2 secondary, 5 not read |
-| Open tasks | 9, of which 5 wait for a decision or for someone outside |
-| Changes, by the way each cut | 1 against, 0 for, 3 neutral |
+| Sources | 19: 2 fulltext, 5 abstract, 7 extract, 3 secondary, 2 not read |
+| Open tasks | 10, of which 6 wait for a decision or for someone outside |
+| Changes, by the way each cut | 1 against, 0 for, 4 neutral |
 
 ## What has been overturned
 
@@ -58,6 +58,7 @@ None.
 - [T-0005](../tasks/T-0005.md) · decide · needs author · Approve candidate B and the extension of the refutation conditions as a new decision
 - [T-0006](../tasks/T-0006.md) · decide · needs author · Approve the sealed analysis plan before any data is read
 - [T-0010](../tasks/T-0010.md) · decide · needs author · Update What remains in HYPOTHESIS.md after I-0001: Q-0002 is answered, Q-0011 is new
+- [T-0011](../tasks/T-0011.md) · work · needs access · Fetch the sources an agent could not open: Bell 1964 (CERN scan), Valentini 1991 Parts I and II, and the body of 't Hooft's book
 
 ## Latest released changes
 

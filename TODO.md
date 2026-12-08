@@ -18,7 +18,7 @@ Generated from the task records in `tasks/`. A task is made with `python researc
 
 ## Work that needs someone or something outside
 
-Nothing.
+- [T-0011](tasks/T-0011.md) · Fetch the sources an agent could not open: Bell 1964 (CERN scan), Valentini 1991 Parts I and II, and the body of 't Hooft's book · needs access · raised in 0.1.0
 
 ## Blocked
 

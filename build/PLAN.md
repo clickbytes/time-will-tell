@@ -45,6 +45,7 @@ flowchart LR
   T_0008["THEORY-OF-OBJECTIVITY: v/Λ_QCD, O6, N7–N10<br/>T-0008"]:::wait
   T_0009["quasars: epochs of the setting light<br/>T-0009"]:::wait
   T_0010["update HYPOTHESIS.md What remains<br/>T-0010"]:::owner
+  T_0011["fetch Bell, Valentini 1991, 't Hooft body<br/>T-0011"]:::next
   BR_I --> C_0001
   BR_A --> C_0002
   BR_I --> C_0003
@@ -72,6 +73,7 @@ flowchart LR
   BR_S --> T_0008
   BR_S --> T_0009
   BR_P --> T_0010
+  BR_I --> T_0011
   C_0001 -.-> C_0002
   C_0001 -.-> C_0004
   C_0002 -.-> C_0008
@@ -98,7 +100,7 @@ flowchart LR
   classDef closed fill:#f6d0d0,stroke:#c66,stroke-dasharray:4
 ```
 
-30 nodes in 6 branches: 9 done, 8 next, 6 owner, 7 wait.
+31 nodes in 6 branches: 9 done, 9 next, 6 owner, 7 wait.
 
 ## Next: what the project can take unaided
 
@@ -110,6 +112,7 @@ flowchart LR
 - [Q-0009](../questions/Q-0009.md) · Which public sources of quantum randomness could test C-0007: is the entropy quantum, are the timestamps reliable, what band of f does each reach, un… · branch B
 - [Q-0011](../questions/Q-0011.md) · Does the lattice walk of time-matters supply either escape, a phase that reaches the far particle or a phase correlated with the settings? · branch K
 - [T-0002](../tasks/T-0002.md) · Read the four core sources at full text before the prediction of the first iteration is fixed · branch I
+- [T-0011](../tasks/T-0011.md) · Fetch the sources an agent could not open: Bell 1964 (CERN scan), Valentini 1991 Parts I and II, and the body of 't Hooft's book · branch I
 
 ## Waits for the author
 
