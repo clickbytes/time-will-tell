@@ -70,7 +70,7 @@ Each phase ends with a decision record.
 - Either a candidate line coherent across two independent sources, or a bound ε(f) over the accessible band. A null result is a bound on a coupling that may not have been bounded before.
 
 **Phase 5. Return to the siblings**
-- DESSERT: what a bound on ε(f) says about the residents of the desert.
+- AVED: hand it the bound on ε(f) for its axion-mass record. What the bound says about the residents of the desert is AVED's question, not this repository's.
 - THEORY-OF-OBJECTIVITY: an oscillating field that moves outcome statistics would also move v/Λ_QCD; compare with O6 and N7–N10.
 - quasars: the epochs of the cosmic Bell tests.
 - Report the outcome to the umbrella repository.
