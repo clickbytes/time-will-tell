@@ -9,3 +9,10 @@ external/
 build/*.html
 build/*.pdf
 build/hello.md
+build/document*.md
+build/*.tex
+build/*.log
+build/*.aux
+build/*.out
+build/*.toc
+site/

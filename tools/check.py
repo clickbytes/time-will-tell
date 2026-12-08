@@ -27,7 +27,7 @@ MARKERS = generate.MARKERS
 MARKER_RE = generate.ANY_MARKER_RE
 
 # What the README template must carry, so that every part of the page has its computed source.
-README_MARKERS = ["statement", "state", "now", "overturned", "standing", "open", "versions"]
+README_MARKERS = ["statement", "refutation", "glance", "chapters", "state", "now", "overturned", "open", "versions"]
 # A template states a form and no judgement. This is a lint for the common words of a verdict, not a proof.
 JUDGEMENT = re.compile(r"\b(best|better|worse|excellent|robust|significant(ly)?|promising|novel|important|strong(ly)?|"
                        r"remarkable|breakthrough|state-of-the-art|groundbreaking|convincing|proven|unprecedented)\b", re.I)

@@ -1,0 +1,188 @@
+name: document
+
+# Builds the paper (build/paper.md, generated from manuscript/ and the records) as PDF, HTML and Markdown,
+# after the validator and every test suite pass. Mathematics is LaTeX in the PDF and MathML in the HTML.
+# - every push, to any branch, and every pull request keep the files as a workflow artifact (a preview);
+# - a push to main replaces the assets of the rolling pre-release "document-latest" and the GitHub Pages site
+#   https://clickbytes.github.io/time-will-tell/ (Settings -> Pages -> Source: GitHub Actions).
+# Versioned releases v0.Y.Z are made by release.yml.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: document-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  document:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Identity for the tests that commit in a scratch repository
+        run: |
+          git config --global user.name "ci"
+          git config --global user.email "ci@users.noreply.github.com"
+
+      # Each on a line of its own and never through a pipe: a pipe returns the exit code of the filter.
+      - name: Validate, and compare the generated files with the sources (nothing is published otherwise)
+        run: python build.py --check
+
+      - name: Every test suite
+        run: python build.py --test
+
+      - name: Count the tests
+        id: tests
+        run: |
+          python -m unittest discover -s tests -t . > unittest.out 2>&1 || true
+          n=$(grep -oE 'Ran [0-9]+' unittest.out | grep -oE '[0-9]+' || echo 0)
+          echo "passed=$n" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the TeX packages (a slow Ubuntu mirror must not hold the release)
+        uses: actions/cache@v4
+        with:
+          path: ~/apt-archives
+          key: apt-tex-${{ runner.os }}-${{ hashFiles('.github/workflows/document.yml') }}
+          restore-keys: apt-tex-${{ runner.os }}-
+
+      - name: Install pandoc and XeLaTeX
+        timeout-minutes: 25
+        run: |
+          mkdir -p ~/apt-archives
+          sudo cp ~/apt-archives/*.deb /var/cache/apt/archives/ 2>/dev/null || true
+          for try in 1 2 3; do
+            if timeout 300 sudo apt-get update -q -o Acquire::Retries=3 && \
+               timeout 600 sudo apt-get install -y -q --no-install-recommends -o Acquire::Retries=3 poppler-utils pandoc \
+                 texlive-xetex texlive-latex-recommended texlive-latex-extra texlive-plain-generic texlive-fonts-recommended \
+                 lmodern fonts-dejavu fonts-noto-core fonts-noto-mono; then
+              cp /var/cache/apt/archives/*.deb ~/apt-archives/ 2>/dev/null || true
+              exit 0
+            fi
+            echo "::warning::package install failed on try $try"
+          done
+          exit 1
+
+      - name: The source of the document (the paper with its title moved to the title block)
+        run: |
+          version=$(grep -oE '^version = "[^"]+"' pyproject.toml | grep -oE '[0-9][^"]*')
+          # drop the generated note and the first heading; pandoc writes the title from the metadata
+          awk 'NR==1 && /^<!--/ {next} !done && /^# / {done=1; next} {print}' build/paper.md > build/document.md
+          {
+            echo "---"
+            echo "title: \"Time Will Tell\""
+            echo "subtitle: \"Version ${version} · built from ${GITHUB_SHA::7}; ${{ steps.tests.outputs.passed }} tests pass\""
+            echo "---"
+            echo
+            cat build/document.md
+          } > build/document-full.md
+          echo "version=$version" >> "$GITHUB_ENV"
+
+      - name: HTML
+        run: |
+          pandoc build/document-full.md -o build/paper.html --standalone --toc --toc-depth=2 --mathml \
+            --embed-resources --css tools/document.css --include-before-body tools/html-before.html \
+            --metadata pagetitle="Time Will Tell"
+
+      - name: PDF
+        run: |
+          pandoc build/document-full.md -o build/paper.tex --standalone --toc --toc-depth=2 \
+            -V documentclass=article -V fontsize=10pt -V geometry:margin=2cm \
+            -V mainfont="DejaVu Serif" -V sansfont="DejaVu Sans" -V monofont="DejaVu Sans Mono" \
+            -V colorlinks=true -V linkcolor=blue -V urlcolor=blue -V toccolor=black \
+            -H tools/pdf-header.tex
+          cd build
+          for pass in 1 2; do
+            if ! xelatex -interaction=nonstopmode -halt-on-error paper.tex > xelatex.out; then
+              echo "::error::xelatex failed on pass $pass"
+              grep -n -A12 "^! " paper.log | head -60
+              exit 1
+            fi
+          done
+          if grep -q "Missing character" paper.log; then
+            echo "::warning::glyphs missing from the PDF fonts:"
+            grep "Missing character" paper.log | sort | uniq -c | head -40
+          fi
+          ls -l paper.pdf
+
+      - name: Keep the LaTeX sources of a failed build
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: latex-debug
+          path: |
+            build/paper.tex
+            build/paper.log
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v4
+        id: artifact
+        with:
+          name: time-will-tell-paper
+          path: |
+            build/paper.pdf
+            build/paper.html
+            build/paper.md
+            build/BRIEF.md
+
+      - name: Summary
+        run: |
+          {
+            echo "### The paper, built from \`${GITHUB_SHA::7}\` (version ${version}; ${{ steps.tests.outputs.passed }} tests pass)"
+            echo ""
+            echo "- Preview of this run: [time-will-tell-paper](${{ steps.artifact.outputs.artifact-url }}) (PDF, HTML, Markdown)"
+            if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+              echo "- Published: [document-latest](https://github.com/$GITHUB_REPOSITORY/releases/tag/document-latest) and [the site](https://clickbytes.github.io/time-will-tell/)"
+            fi
+            echo "- PDF pages: $(pdfinfo build/paper.pdf 2>/dev/null | awk '/^Pages/ {print $2}')"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish the rolling pre-release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          short=$(git rev-parse --short HEAD)
+          notes="The paper as one document, version ${version}, built from ${short} after the validator and every test suite passed. Replaced on every push to main; for a fixed version see the releases tagged v*."
+          if gh release view document-latest > /dev/null 2>&1; then
+            gh release delete document-latest --yes --cleanup-tag
+          fi
+          gh release create document-latest build/paper.pdf build/paper.html build/paper.md \
+            --target "$GITHUB_SHA" --prerelease --title "Paper (latest, ${short})" --notes "$notes"
+
+      - name: Prepare the Pages site
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p site
+          cp build/paper.html site/index.html
+          cp build/paper.pdf build/paper.md site/
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: site
+
+  pages:
+    if: github.ref == 'refs/heads/main'
+    needs: document
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

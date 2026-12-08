@@ -13,6 +13,9 @@ A marker is a line of its own, never a string inside a sentence:
     <!-- status -->             the state of the records, in counts
     <!-- latest -->             the newest released section of the changelog
     <!-- statement -->          the Statement section of HYPOTHESIS.md
+    <!-- refutation -->         the section "What would refute it" of HYPOTHESIS.md
+    <!-- glance -->             every claim with a mark of its standing
+    <!-- chapters -->           the sections of the paper, in reading order
     <!-- state -->              the version, released or in progress, and the last released one
     <!-- now -->                the last closed iteration, what is under way, the question recommended next
     <!-- overturned -->         what was refuted, withdrawn or superseded
@@ -34,7 +37,7 @@ import records as R  # noqa: E402
 NOTE = R.GENERATED_NOTE
 AWAY = ["access", "laboratory", "field", "author", "person"]
 
-MARKERS = ["version", "status", "latest", "statement", "state", "now", "overturned", "standing", "open",
+MARKERS = ["version", "status", "latest", "statement", "refutation", "glance", "chapters", "state", "now", "overturned", "standing", "open",
            "versions", "table: claims", "table: questions", "table: decisions"]
 # Any marker-shaped line, known or not, so that the validator can name an unknown one.
 ANY_MARKER_RE = re.compile(r"^<!-- ([a-z]+(?:: [a-z]+)?) -->[ 	]*$", re.M)
@@ -200,6 +203,47 @@ def statement_block():
     return text
 
 
+def refutation_block():
+    text = R.section(R.read_text(R.path("HYPOTHESIS.md")), "What would refute it") or ""
+    if not text or text.startswith("*Not yet written"):
+        return "What would refute the hypothesis is not written yet."
+    return text
+
+
+# The mark of each status of a claim, as the README's table shows it.
+STANDING = {"assumed": "📌 assumed", "reported": "📥 reported", "checked": "✅ checked",
+            "reproduced": "✅ reproduced", "computed": "✅ computed", "derived": "✅ derived",
+            "open": "⚖ open", "refuted": "✗ refuted", "withdrawn": "⊘ withdrawn"}
+
+
+def glance_block(k, base=""):
+    out = ["| Claim | Type | Standing | Novelty | Id |", "| --- | --- | --- | --- | --- |"]
+    for r in k["claim"]:
+        f = r["fields"]
+        out.append("| %s | %s | %s | %s | %s |" % (
+            _cell(f.get("title", "")), f.get("type", ""), STANDING.get(f.get("status", ""), f.get("status", "")),
+            f.get("novelty", ""), _link(r, base)))
+    if len(out) == 2:
+        return "No claim is recorded yet."
+    return "\n".join(out)
+
+
+def _order():
+    return [x.strip() for x in R.read_text(R.path("manuscript", "ORDER.txt")).split("\n")
+            if x.strip() and not x.startswith("#")]
+
+
+def chapters_block(base=""):
+    out = ["| | Chapter | Source |", "|:-:| --- | --- |"]
+    for n, name in enumerate(_order(), 1):
+        text = R.read_text(R.path("manuscript", name))
+        heads = re.findall(r"^(#{1,2}) (.+)$", text, flags=re.M)
+        second = [h for lvl, h in heads if lvl == "##"]
+        title = re.sub(r"^\d+(\.\d+)*\.?\s+", "", (second or [h for _, h in heads] or [name])[0])
+        out.append("| %d | %s | [`manuscript/%s`](%smanuscript/%s) |" % (n, _cell(title), name, base, name))
+    return "\n".join(out)
+
+
 def state_block():
     v = R.version()
     done = R.released()
@@ -346,6 +390,12 @@ def render(text, k, base=""):
         name = m.group(1)
         if name == "statement":
             return statement_block()
+        if name == "refutation":
+            return refutation_block()
+        if name == "glance":
+            return glance_block(k, base)
+        if name == "chapters":
+            return chapters_block(base)
         if name == "state":
             return state_block()
         if name == "now":
@@ -380,9 +430,7 @@ def readme(k):
 
 
 def paper(k):
-    order = [x.strip() for x in R.read_text(R.path("manuscript", "ORDER.txt")).split("\n")
-             if x.strip() and not x.startswith("#")]
-    parts = [render(R.read_text(R.path("manuscript", name)).strip(), k, base="../") for name in order]
+    parts = [render(R.read_text(R.path("manuscript", name)).strip(), k, base="../") for name in _order()]
     return NOTE + "\n\n" + "\n\n".join(parts) + "\n"
 
 
