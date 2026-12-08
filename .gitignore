@@ -16,3 +16,4 @@ build/*.aux
 build/*.out
 build/*.toc
 site/
+unreachable_sources/*.pdf
