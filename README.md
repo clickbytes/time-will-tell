@@ -5,7 +5,13 @@ This is a research compendium. What the project knows is held in records, one fi
 
 ## What the project proposes
 
-The statement of the hypothesis is not written yet.
+> Einstein held that God does not play dice. This project asks whether the apparent randomness of a quantum measurement on a massive particle is ignorance of a definite quantity that the particle already carries: the phase of its internal clock, which advances at the rate mc²/h in its rest frame.
+>
+> The proposal is that the outcome of such a measurement is a function of that phase at the moment of the interaction and of the measurement setting, and that the quantum probabilities are the distribution of the phase over an ensemble.
+
+The internal clock is the same quantity that the sibling projects put at their centre: the rest phase of a carrier in [time-matters](https://github.com/clickbytes/time-matters) (HRCM, D1-071, D1-099), and the Compton phase that counts proper time in [THEORY-OF-OBJECTIVITY](https://github.com/clickbytes/THEORY-OF-OBJECTIVITY) (P1). This project is the place between them and quantum mechanics.
+
+The proposal is old: it is de Broglie's internal clock of 1924 joined to his later pilot wave. What is new, if anything, has to come from the tests below.
 
 The full formulation, with what is assumed and what would refute it, is in [`HYPOTHESIS.md`](HYPOTHESIS.md).
 
@@ -16,8 +22,8 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 ## What is happening now
 
 - No iteration has been closed yet.
-- Recommended next: [Q-0001](questions/Q-0001.md) What is the hypothesis, stated so that an observation could refute it?
-  - Needs: author
+- Recommended next: [Q-0002](questions/Q-0002.md) Can a lattice walk in which each outcome is set by the particle's own clock phase reproduce the correlations of an entangled pair, and if not, which escape does it need?
+  - Needs: data
   - To be worked on the branch `version/0.1`
 
 ## What has been overturned
@@ -26,13 +32,21 @@ Nothing has been refuted yet.
 
 ## What stands
 
-No claim is recorded yet.
+4 claims stand: 1 assumed, 2 reported, 1 open.
+
+No claim is derived yet.
+
+- [C-0001](claims/C-0001.md) · assumption, assumed · A particle of rest mass m carries a periodic internal process of frequency ν₀ = mc²/h in its rest frame, and at any moment it has a definite phase in its cycle.
+- [C-0002](claims/C-0002.md) · conjecture, open · For a massive particle, the outcome of one run of a measurement is a definite function of the phase of the particle's internal clock (C-0001) at the moment of interaction and of the measurement setting.
+- [C-0003](claims/C-0003.md) · theorem, reported · Bell's theorem: if each outcome of a two-particle experiment is a function of variables carried by its own particle and of its own local setting, and the settings are chosen independently of those variables, the correlations obey the CHSH…
+- [C-0004](claims/C-0004.md) · observation, reported · For about 80 MeV electrons aligned with the ⟨110⟩ direction of a 1 µm silicon crystal, the transmission at 0° shows an 8% dip within 0.5% of 80.874 MeV, the energy at which the frequency of collisions with the atoms of the string matches t…
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration |
+| data (the project can do these unaided) | Q-0002 Can a lattice walk in which each outcome is set by the particle's own clock phase reproduce the correlations of an entangled pair, and if not, which escape does it need?<br>Q-0003 Does an equilibrium distribution of clock phases give the Born rule, and what would a non-equilibrium distribution predict that quantum mechanics does not?<br>Q-0004 Does the electron-channeling dip near 80.874 MeV measure an internal clock, or the Zitterbewegung of ordinary Dirac theory?<br>Q-0005 Is the phase of a particle's internal clock observable at all?<br>T-0002 Read the four core sources at full text before the prediction of the first iteration is fixed |
+| author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0003 Choose whether Time Will Tell is a submodule of THEORY-OF-OBJECTIVITY or of a future no-matter-what umbrella |
 
 ## Recent versions
 

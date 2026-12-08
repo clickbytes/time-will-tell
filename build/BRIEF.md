@@ -8,12 +8,12 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 0: none |
-| Questions | 1 open or proposed, of 1 |
-| Decisions | 1 in force, 0 superseded |
+| Claims | 4: 1 assumed, 2 reported, 1 open |
+| Questions | 5 open or proposed, of 5 |
+| Decisions | 2 in force, 0 superseded |
 | Iterations | 0: none |
-| Sources | 0: none |
-| Open tasks | 1, of which 1 wait for a decision or for someone outside |
+| Sources | 10: 1 abstract, 1 extract, 3 secondary, 5 not read |
+| Open tasks | 3, of which 2 wait for a decision or for someone outside |
 | Changes, by the way each cut | 0 against, 0 for, 1 neutral |
 
 ## What has been overturned
@@ -22,13 +22,20 @@ Nothing yet.
 
 ## What stands
 
-Nothing yet.
+- [C-0001](../claims/C-0001.md) · assumption, assumed · A particle of rest mass m carries a periodic internal process of frequency ν₀ = mc²/h in its rest frame, and at any moment it has a definite phase in its cycle.
+- [C-0002](../claims/C-0002.md) · conjecture, open · For a massive particle, the outcome of one run of a measurement is a definite function of the phase of the particle's internal clock (C-0001) at the moment of interaction and of the measurement setting. The quantum probabilities are the distribution of that p…
+- [C-0003](../claims/C-0003.md) · theorem, reported · Bell's theorem: if each outcome of a two-particle experiment is a function of variables carried by its own particle and of its own local setting, and the settings are chosen independently of those variables, the correlations obey the CHSH bound |S| ≤ 2. Quant…
+- [C-0004](../claims/C-0004.md) · observation, reported · For about 80 MeV electrons aligned with the ⟨110⟩ direction of a 1 µm silicon crystal, the transmission at 0° shows an 8% dip within 0.5% of 80.874 MeV, the energy at which the frequency of collisions with the atoms of the string matches the frequency mc²/h o…
 
 ## Open questions
 
 | Id | Question | Status | Needs | What would close it |
 | --- | --- | --- | --- | --- |
 | [Q-0001](../questions/Q-0001.md) | What is the hypothesis, stated so that an observation could refute it? | proposed | author | A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by nami… |
+| [Q-0002](../questions/Q-0002.md) | Can a lattice walk in which each outcome is set by the particle's own clock phase reproduce the correlations of an entangled pair, and if not, which escape does it need? | open | data | The two-particle walk of time-matters with a rest-phase variable per particle; outcomes defined as a fixed function of phase and setting; the CHSH value S computed over the phase ensemble for the standard settings. The… |
+| [Q-0003](../questions/Q-0003.md) | Does an equilibrium distribution of clock phases give the Born rule, and what would a non-equilibrium distribution predict that quantum mechanics does not? | open | data | For the version that survives Q-0002: the dynamics of the phase distribution under the walk; whether it relaxes to a distribution that gives the Born rule, and on what time scale; the size of the departure for a stated… |
+| [Q-0004](../questions/Q-0004.md) | Does the electron-channeling dip near 80.874 MeV measure an internal clock, or the Zitterbewegung of ordinary Dirac theory? | open | data | S-0005 and S-0006 at full text, S-0007 and arXiv:1409.0888 at full text, and any repetition (the RICCE2 proposal named in arXiv:1112.1273). Closed by a statement of whether any analysis requires a clock beyond the Dirac… |
+| [Q-0005](../questions/Q-0005.md) | Is the phase of a particle's internal clock observable at all? | open | data | S-0008 at full text, and the dispute with Müller, Peters and Chu recorded in time-matters. Closed by a list of the versions of C-0002 in which the phase is observable, each with the constraint it then meets, or by a sta… |
 
 ## Iterations under way
 
@@ -37,6 +44,7 @@ None.
 ## What waits for a decision or for someone outside
 
 - [T-0001](../tasks/T-0001.md) · decide · needs author · Write the first formulation of the hypothesis and choose the question of the first iteration
+- [T-0003](../tasks/T-0003.md) · decide · needs author · Choose whether Time Will Tell is a submodule of THEORY-OF-OBJECTIVITY or of a future no-matter-what umbrella
 
 ## Latest released changes
 

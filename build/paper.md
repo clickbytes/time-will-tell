@@ -19,6 +19,7 @@ Paweł Potępa
 | Id | Decision | Date |
 | --- | --- | --- |
 | [D-0001](../decisions/D-0001.md) | The project is kept as a research compendium of records, with one validator and generated views | 2026-12-03 |
+| [D-0002](../decisions/D-0002.md) | First formulation: the outcome of a measurement is set by the phase of the particle's internal clock, with three refutation conditions fixed before any result | 2026-12-08 |
 
 ## 2. Claims and their evidence
 
@@ -26,7 +27,10 @@ Every claim of this paper is listed here with its type, its status, whether it w
 
 | Id | Claim | Type | Status | Novelty | Against its source |
 | --- | --- | --- | --- | --- | --- |
-| | No claim is recorded yet. | | | | |
+| [C-0001](../claims/C-0001.md) | Every massive particle carries an internal clock whose phase advances at mc²/h in its rest frame | assumption | assumed | known | not compared |
+| [C-0002](../claims/C-0002.md) | The outcome of a quantum measurement on a massive particle is set by the phase of its internal clock and the measurement setting | conjecture | open | unknown | not compared |
+| [C-0003](../claims/C-0003.md) | No model in which each outcome depends only on its particle's own variables and its local setting reproduces the quantum correlations of an entangled pair | theorem | reported | known | not compared |
+| [C-0004](../claims/C-0004.md) | An electron-channeling experiment found an 8% transmission dip near 80.874 MeV, where atomic collisions match the electron's internal-clock frequency | observation | reported | known | found |
 
 ## 3. What is open
 
@@ -35,3 +39,7 @@ The questions this work has not settled, each with what would close it and what 
 | Id | Question | Status | Needs | What would close it |
 | --- | --- | --- | --- | --- |
 | [Q-0001](../questions/Q-0001.md) | What is the hypothesis, stated so that an observation could refute it? | proposed | author | A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by nami… |
+| [Q-0002](../questions/Q-0002.md) | Can a lattice walk in which each outcome is set by the particle's own clock phase reproduce the correlations of an entangled pair, and if not, which escape does it need? | open | data | The two-particle walk of time-matters with a rest-phase variable per particle; outcomes defined as a fixed function of phase and setting; the CHSH value S computed over the phase ensemble for the standard settings. The… |
+| [Q-0003](../questions/Q-0003.md) | Does an equilibrium distribution of clock phases give the Born rule, and what would a non-equilibrium distribution predict that quantum mechanics does not? | open | data | For the version that survives Q-0002: the dynamics of the phase distribution under the walk; whether it relaxes to a distribution that gives the Born rule, and on what time scale; the size of the departure for a stated… |
+| [Q-0004](../questions/Q-0004.md) | Does the electron-channeling dip near 80.874 MeV measure an internal clock, or the Zitterbewegung of ordinary Dirac theory? | open | data | S-0005 and S-0006 at full text, S-0007 and arXiv:1409.0888 at full text, and any repetition (the RICCE2 proposal named in arXiv:1112.1273). Closed by a statement of whether any analysis requires a clock beyond the Dirac… |
+| [Q-0005](../questions/Q-0005.md) | Is the phase of a particle's internal clock observable at all? | open | data | S-0008 at full text, and the dispute with Müller, Peters and Chu recorded in time-matters. Closed by a list of the versions of C-0002 in which the phase is observable, each with the constraint it then meets, or by a sta… |

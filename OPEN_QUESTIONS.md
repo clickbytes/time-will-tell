@@ -10,6 +10,34 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by naming that decision in `answered_by`.
 
+## Q-0002 · Can a lattice walk in which each outcome is set by the particle's own clock phase reproduce the correlations of an entangled pair, and if not, which escape does it need?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0002.md)
+
+**Blocks:** Q-0003
+
+**What would close it.** The two-particle walk of time-matters with a rest-phase variable per particle; outcomes defined as a fixed function of phase and setting; the CHSH value S computed over the phase ensemble for the standard settings. The prediction, to be fixed in the iteration record before the computation, is S ≤ 2 for every local rule. Closed by a computed S for the local rule, and by a stated minimal non-local or setting-correlated change that reaches 2√2, or by a proof that the walk admits none.
+
+## Q-0003 · Does an equilibrium distribution of clock phases give the Born rule, and what would a non-equilibrium distribution predict that quantum mechanics does not?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0003.md)
+
+**Blocked by:** Q-0002
+
+**What would close it.** For the version that survives Q-0002: the dynamics of the phase distribution under the walk; whether it relaxes to a distribution that gives the Born rule, and on what time scale; the size of the departure for a stated non-equilibrium start, and where it might be seen.
+
+## Q-0004 · Does the electron-channeling dip near 80.874 MeV measure an internal clock, or the Zitterbewegung of ordinary Dirac theory?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0004.md)
+
+**What would close it.** S-0005 and S-0006 at full text, S-0007 and arXiv:1409.0888 at full text, and any repetition (the RICCE2 proposal named in arXiv:1112.1273). Closed by a statement of whether any analysis requires a clock beyond the Dirac equation to fit the dip.
+
+## Q-0005 · Is the phase of a particle's internal clock observable at all?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0005.md)
+
+**What would close it.** S-0008 at full text, and the dispute with Müller, Peters and Chu recorded in time-matters. Closed by a list of the versions of C-0002 in which the phase is observable, each with the constraint it then meets, or by a statement that there are none.
+
 ## Settled
 
 None yet.

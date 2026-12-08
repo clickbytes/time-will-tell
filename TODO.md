@@ -7,10 +7,11 @@ Generated from the task records in `tasks/`. A task is made with `python researc
 ## Needs a decision
 
 - [T-0001](tasks/T-0001.md) · Write the first formulation of the hypothesis and choose the question of the first iteration · needs author · raised in 0.1.0
+- [T-0003](tasks/T-0003.md) · Choose whether Time Will Tell is a submodule of THEORY-OF-OBJECTIVITY or of a future no-matter-what umbrella · needs author · raised in 0.1.0
 
 ## Work the project can do unaided
 
-Nothing.
+- [T-0002](tasks/T-0002.md) · Read the four core sources at full text before the prediction of the first iteration is fixed · needs data · raised in 0.1.0
 
 ## Work that needs someone or something outside
 

@@ -6,4 +6,7 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 
 | Id | Claim | Type | Status | Novelty | Against its source |
 | --- | --- | --- | --- | --- | --- |
-| | No claim is recorded yet. | | | | |
+| [C-0001](../claims/C-0001.md) | Every massive particle carries an internal clock whose phase advances at mc²/h in its rest frame | assumption | assumed | known | not compared |
+| [C-0002](../claims/C-0002.md) | The outcome of a quantum measurement on a massive particle is set by the phase of its internal clock and the measurement setting | conjecture | open | unknown | not compared |
+| [C-0003](../claims/C-0003.md) | No model in which each outcome depends only on its particle's own variables and its local setting reproduces the quantum correlations of an entangled pair | theorem | reported | known | not compared |
+| [C-0004](../claims/C-0004.md) | An electron-channeling experiment found an 8% transmission dip near 80.874 MeV, where atomic collisions match the electron's internal-clock frequency | observation | reported | known | found |
