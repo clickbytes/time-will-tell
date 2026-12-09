@@ -9,5 +9,5 @@ abstract: >-
 authors:
   - name: "Paweł Potępa"
 repository-code: "https://github.com/clickbytes/time-will-tell"
-license: CC-BY-4.0
+license: CC0-1.0
 version: "0.1.0"
